@@ -9,10 +9,6 @@ Talentbook itself is the MCP server — this plugin doesn't implement one. This 
 that teaches an agent to use the ~70-tool catalog well — its scopes, its idempotency-key and
 rate-limit rules, and the draft-then-approve pattern for anything it writes on your behalf.
 
-See `talentbook`'s own `_pm/MCP_CLIENT_PLUGIN.md` for the full design spec this plugin
-implements, `_pm/MCP_CONNECTOR_PLAN.md`/`_pm/MCP_CONNECTOR_PRD.md` for the server side, and
-`_pm/MCP_CONNECTOR_USAGE_NOTES.md` for the tool catalog reference and worked examples.
-
 Looking for a chat UI instead of an agent harness? See
 [`talentbook_chat`](https://github.com/asehmi/talentbook_chat), a standalone Streamlit chat
 app and CLI over the same MCP server.
