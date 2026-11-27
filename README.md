@@ -55,6 +55,26 @@ On enabling the plugin, Claude Code prompts for two values (declared in
 Revoking the token at `/app/connected-agents` immediately disconnects this plugin, with no
 plugin-side cleanup needed.
 
+## Connect without the plugin
+
+The plugin is the easiest path for Claude Code, but Talentbook's MCP server is a plain,
+standard endpoint — anything that speaks MCP and can send a bearer token connects to it the
+same way this plugin does. Point any MCP client at it directly, with a token from
+`/app/connected-agents`:
+
+```bash
+claude mcp add --transport http talentbook https://talentbook.io/mcp/ \
+  --header "Authorization: Bearer <your-token>"
+```
+
+**The trailing slash on the URL matters** — a bare `/mcp` with nothing after it 404s
+(Starlette's `Mount` only matches `"<prefix>/{path:path}"`). Swap in
+`http://localhost:8888/mcp/` for a local dev server.
+
+Claude Desktop and ChatGPT both support remote MCP connectors too, but only ones offering a
+full OAuth sign-in — Talentbook doesn't have that yet, so they can't connect directly today.
+Claude Code (with or without this plugin) and any other token-based MCP client already do.
+
 ## What's in here
 
 - `.claude-plugin/plugin.json` — manifest + the `userConfig` prompts above.
