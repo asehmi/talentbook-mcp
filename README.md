@@ -15,6 +15,10 @@ See `talentbook`'s own `_pm/MCP_CLIENT_PLUGIN.md` for the full design spec this 
 implements, `_pm/MCP_CONNECTOR_PLAN.md`/`_pm/MCP_CONNECTOR_PRD.md` for the server side, and
 `_pm/MCP_CONNECTOR_USAGE_NOTES.md` for the tool catalog reference and worked examples.
 
+Looking for a chat UI instead of an agent harness? See
+[`talentbook_chat`](https://github.com/asehmi/talentbook_chat), a standalone Streamlit chat
+app and CLI over the same MCP server.
+
 ## Install
 
 `claude plugin install` only accepts a plugin name resolved through a registered marketplace —
