@@ -4,12 +4,11 @@ A Claude Code plugin that connects an agent to your own [Talentbook](https://tal
 data over MCP — goals, skills, OKRs, journal, guided consultations, team summaries, and (for
 org-admin tokens) org roster/role-baseline/work-job-template management.
 
-This plugin does **not** implement an MCP server. Talentbook already is one
-(`lib/mcp_tools.py`/`api/mcp.py` in the main [`talentbook`](https://github.com/asehmi/talentbook)
-repo, mounted at `/mcp/`). This plugin is the client-side half: it bundles the connection
-definition and a skill that teaches an agent to use the ~70-tool catalog well — its scopes,
-its idempotency-key and rate-limit rules, and the draft-then-approve pattern for anything it
-writes on your behalf.
+Talentbook itself is the MCP server — this plugin doesn't implement one. Its tool catalog and
+`/mcp/` mount live in the main `talentbook` app (`lib/mcp_tools.py`/`api/mcp.py`). This repo,
+`talentbook-mcp`, is the client-side half: it bundles the connection definition and a skill
+that teaches an agent to use the ~70-tool catalog well — its scopes, its idempotency-key and
+rate-limit rules, and the draft-then-approve pattern for anything it writes on your behalf.
 
 See `talentbook`'s own `_pm/MCP_CLIENT_PLUGIN.md` for the full design spec this plugin
 implements, `_pm/MCP_CONNECTOR_PLAN.md`/`_pm/MCP_CONNECTOR_PRD.md` for the server side, and
